@@ -1,0 +1,45 @@
+<form class="filters" [formGroup]="filterForm" aria-label="Incident filters">
+  <label class="filter-field filter-field--search">
+    <span>Search</span>
+    <input
+      type="search"
+      formControlName="search"
+      placeholder="Search by title, ID or service"
+      aria-label="Search incidents by title, ID or service"
+    />
+  </label>
+
+  <label class="filter-field">
+    <span>Status</span>
+    <select formControlName="status" aria-label="Filter by incident status">
+      <option value="">All status</option>
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="filter-field">
+    <span>Severity</span>
+    <select formControlName="severity" aria-label="Filter by severity">
+      <option value="">All severity</option>
+      @for (severity of severities; track severity) {
+        <option [value]="severity">{{ severity }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="filter-field">
+    <span>Service</span>
+    <select formControlName="service" aria-label="Filter by service">
+      <option value="">All services</option>
+      @for (service of services; track service) {
+        <option [value]="service">{{ service }}</option>
+      }
+    </select>
+  </label>
+
+  <button type="button" class="clear-button" (click)="clearFilters.emit()">
+    Reset
+  </button>
+</form>

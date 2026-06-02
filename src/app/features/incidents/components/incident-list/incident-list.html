@@ -1,0 +1,32 @@
+<section class="incident-list" aria-label="Incident list">
+  @for (incident of incidents; track incident.id) {
+    <button
+      type="button"
+      class="incident-card"
+      [class.incident-card--active]="incident.id === selectedIncidentId"
+      (click)="selected.emit(incident.id)"
+      [attr.aria-pressed]="incident.id === selectedIncidentId"
+      [attr.aria-label]="'Open details for ' + incident.id + ' ' + incident.title"
+    >
+      <div class="incident-card__topline">
+        <span class="incident-card__id">{{ incident.id }}</span>
+        <app-badge [label]="incident.status" [tone]="statusTone[incident.status]" />
+      </div>
+
+      <h2>{{ incident.title }}</h2>
+
+      <p>{{ incident.description }}</p>
+
+      <div class="incident-card__meta">
+        <span>{{ incident.service }}</span>
+        <span>{{ incident.environment }}</span>
+        <span>{{ incident.region }}</span>
+      </div>
+
+      <div class="incident-card__footer">
+        <app-badge [label]="incident.severity" [tone]="severityTone[incident.severity]" />
+        <span>{{ incident.impactedUsers | number }} users impacted</span>
+      </div>
+    </button>
+  }
+</section>

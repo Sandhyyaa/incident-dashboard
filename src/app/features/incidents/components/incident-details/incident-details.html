@@ -1,0 +1,78 @@
+@if (incident) {
+  <aside class="details" aria-label="Incident details">
+    <div class="details__header">
+      <span class="details__eyebrow">{{ incident.id }}</span>
+      <h2>{{ incident.title }}</h2>
+
+      <div class="details__badges">
+        <app-badge [label]="incident.status" [tone]="statusTone[incident.status]" />
+        <app-badge [label]="incident.severity" [tone]="severityTone[incident.severity]" />
+        <app-badge [label]="incident.service" tone="neutral" />
+      </div>
+    </div>
+
+    <div class="status-update">
+      <label for="status">Update status locally</label>
+      <select
+        id="status"
+        [ngModel]="incident.status"
+        (ngModelChange)="onStatusChange($event)"
+        aria-label="Update incident status"
+      >
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+
+    <section class="details__section">
+      <h3>Description</h3>
+      <p>{{ incident.description }}</p>
+    </section>
+
+    <section class="details__section">
+      <h3>Operational impact</h3>
+      <dl class="metadata-grid">
+        <div>
+          <dt>Impacted users</dt>
+          <dd>{{ incident.impactedUsers | number }}</dd>
+        </div>
+        <div>
+          <dt>Environment</dt>
+          <dd>{{ incident.environment }}</dd>
+        </div>
+        <div>
+          <dt>Region</dt>
+          <dd>{{ incident.region }}</dd>
+        </div>
+        <div>
+          <dt>Duration</dt>
+          <dd>{{ incident.duration }}</dd>
+        </div>
+        <div>
+          <dt>Owner</dt>
+          <dd>{{ incident.owner }}</dd>
+        </div>
+        <div>
+          <dt>Updated</dt>
+          <dd>{{ incident.updatedAt }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="details__section">
+      <h3>Timeline</h3>
+      <ol class="timeline">
+        @for (item of incident.timeline; track item.time + item.title) {
+          <li>
+            <span>{{ item.time }}</span>
+            <div>
+              <strong>{{ item.title }}</strong>
+              <p>{{ item.description }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+  </aside>
+}

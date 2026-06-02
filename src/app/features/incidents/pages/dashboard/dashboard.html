@@ -1,0 +1,72 @@
+<main class="dashboard">
+  <section class="hero">
+    <div>
+      <p class="hero__eyebrow">Operations Center</p>
+      <h1>Incident Dashboard</h1>
+      <p class="hero__subtitle">
+        Monitor active incidents, inspect operational impact, and update status locally.
+      </p>
+    </div>
+
+    <div class="summary" aria-label="Incident summary">
+      <article>
+        <span>Total incidents</span>
+        <strong>{{ store.incidents().length }}</strong>
+      </article>
+      <article>
+        <span>Open</span>
+        <strong>{{ store.openCount() }}</strong>
+      </article>
+      <article>
+        <span>Critical</span>
+        <strong>{{ store.criticalCount() }}</strong>
+      </article>
+    </div>
+  </section>
+
+  <app-incident-filters
+    [filters]="store.filters()"
+    [services]="store.services()"
+    (filterChanged)="store.updateFilters($event)"
+    (clearFilters)="store.clearFilters()"
+  />
+
+  @if (store.loading()) {
+    <app-skeleton-loader />
+  } @else if (store.error()) {
+    <section class="error-state" aria-live="assertive">
+      <h2>Something went wrong</h2>
+      <p>{{ store.error() }}</p>
+      <button type="button" (click)="store.loadIncidents()">Retry</button>
+    </section>
+  } @else if (store.filteredIncidents().length === 0) {
+    <app-empty-state
+      title="No incidents match your filters"
+      description="Try clearing filters or searching with a different incident title, ID, or service."
+      actionLabel="Clear filters"
+      (action)="store.clearFilters()"
+    />
+  } @else {
+    <section class="content-grid">
+      <div class="incident-column">
+        <div class="section-heading">
+          <div>
+            <h2>Incidents</h2>
+            <p>{{ store.filteredIncidents().length }} result(s) matching current filters</p>
+          </div>
+        </div>
+
+        <app-incident-list
+          [incidents]="store.filteredIncidents()"
+          [selectedIncidentId]="store.selectedIncidentId()"
+          (selected)="store.selectIncident($event)"
+        />
+      </div>
+
+      <app-incident-details
+        [incident]="store.selectedIncident()"
+        (statusChanged)="store.updateStatus(store.selectedIncident()!.id, $event)"
+      />
+    </section>
+  }
+</main>
